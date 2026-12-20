@@ -1,0 +1,27 @@
+meth Main() {
+    mut total: int = 2 + 3 * 4;
+    print_int(total);
+    print_newline();
+    total -= 4;
+    print_int(total / 3);
+    print_newline();
+    print_int(total % 3);
+    print_newline();
+    print_bool(false && Visible());
+    print_newline();
+    print_bool(true || Visible());
+    print_newline();
+    print_bool(!false && 'A' < 'B');
+    print_newline();
+    print_bool('A' <= 'A');
+    print_newline();
+    print_bool('B' > 'A');
+    print_newline();
+    print_bool('B' >= 'B');
+    print_newline();
+}
+
+meth Visible() -> bool {
+    print_char('!');
+    return true;
+}

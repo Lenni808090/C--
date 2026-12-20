@@ -126,6 +126,6 @@ source -> lexer -> parser (AST) -> binder (typed tree)
 
 The public entry point is named Main (case sensitive), with no parameters. Do not assume C-compatible syntax: C-- uses meth, name-first declarations and explicit mutability. Strings, floating-point literals and comment syntax are not implemented by the current lexer; do not paste C/C# comments into these programs. Consult [ROADMAP.md](ROADMAP.md) for native runtime plans.
 
-All three linked examples were compiled with the current working tree and executed using the existing clang64-debug runtime; they returned the results above.
+The root README now contains the complete language tutorial, including more runnable examples and a precedence reference. Use the script below to check all eight examples and an invalid immutable assignment.
 
-For the GC regression, see src/tests/README.md if present in your checkout. Native emitter tests use the CTest command in the root README.
+For the GC regression, see [src/tests/README.md](src/tests/README.md). Run `./src/tests/run-language-examples.ps1` from the repository root to verify the documented examples. Native emitter tests use the CTest command in the root README.

@@ -1,0 +1,21 @@
+meth Main() {
+    print_int(Factorial(5));
+    print_newline();
+    number: int = 7;
+    print_int(Increment(number));
+    print_newline();
+    print_int(number);
+    print_newline();
+}
+
+meth Factorial(n: int) -> int {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * Factorial(n - 1);
+}
+
+meth Increment(mut n: int) -> int {
+    n += 1;
+    return n;
+}

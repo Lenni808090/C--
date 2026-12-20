@@ -53,3 +53,13 @@ dotnet run --project ./C--.csproj -- ./src/tests/gc-free-list-reuse.cminus
 ```
 
 That command compiles only, writing `output.cmm` in the current working directory.
+
+## Language tutorial regression
+
+Build the compiler and native runtime as described in the root README, then run:
+
+```powershell
+./src/tests/run-language-examples.ps1
+```
+
+The runner compiles all eight documented programs in separate ignored build directories, checks their exact final output (including all ordered character comparison operators), and confirms that immutable reassignment is rejected with BND014. It never overwrites the root output.cmm.

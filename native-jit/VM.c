@@ -20,6 +20,18 @@ static Value CreateValue(ValueType type, i64 rawData) {
     return value;
 }
 
+// The binder permits ordered comparisons on both int and char.
+// Preserve the existing integer representation and reject mixed types.
+static int CompareOrderedValues(Value left, Value right) {
+    if (left.type != right.type || (left.type != VAL_INT && left.type != VAL_CHAR)) {
+        fprintf(stderr, "ordered comparison requires matching int or char values");
+        exit(1);
+    }
+    i64 a = left.type == VAL_INT ? AsInt(left) : left.rawData;
+    i64 b = right.type == VAL_INT ? AsInt(right) : right.rawData;
+    return (a > b) - (a < b);
+}
+
 static ObjHeader CreateObjHeader(u32 typeId, u32 size) {
     ObjHeader header;
     header.typeId = typeId;
@@ -360,7 +372,7 @@ Value VmRun(Vm* vm) {
 
                 Value resValue = CreateValue(VAL_BOOL, 0);
 
-                resValue.rawData = (AsInt(frame->regs[leftReg]) < AsInt(frame->regs[rightReg])) ? 1 : 0;
+                resValue.rawData = CompareOrderedValues(frame->regs[leftReg], frame->regs[rightReg]) < 0;
 
                 frame->regs[resReg] = resValue;
                 break;
@@ -373,7 +385,7 @@ Value VmRun(Vm* vm) {
 
                 Value resValue = CreateValue(VAL_BOOL, 0);
 
-                resValue.rawData = (AsInt(frame->regs[leftReg]) <= AsInt(frame->regs[rightReg])) ? 1 : 0;
+                resValue.rawData = CompareOrderedValues(frame->regs[leftReg], frame->regs[rightReg]) <= 0;
 
                 frame->regs[resReg] = resValue;
                 break;
@@ -386,7 +398,7 @@ Value VmRun(Vm* vm) {
 
                 Value resValue = CreateValue(VAL_BOOL, 0);
 
-                resValue.rawData = (AsInt(frame->regs[leftReg]) > AsInt(frame->regs[rightReg])) ? 1 : 0;
+                resValue.rawData = CompareOrderedValues(frame->regs[leftReg], frame->regs[rightReg]) > 0;
 
                 frame->regs[resReg] = resValue;
                 break;
@@ -399,7 +411,7 @@ Value VmRun(Vm* vm) {
 
                 Value resValue = CreateValue(VAL_BOOL, 0);
 
-                resValue.rawData = (AsInt(frame->regs[leftReg]) >= AsInt(frame->regs[rightReg])) ? 1 : 0;
+                resValue.rawData = CompareOrderedValues(frame->regs[leftReg], frame->regs[rightReg]) >= 0;
 
                 frame->regs[resReg] = resValue;
                 break;

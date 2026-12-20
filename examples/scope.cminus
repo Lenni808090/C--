@@ -1,0 +1,15 @@
+meth Main() {
+    value: int = 5;
+    {
+        value: int = 100;
+        print_int(value);
+        print_newline();
+    }
+    print_int(value);
+    print_newline();
+    mut counter: int = 0;
+    for (counter = 0; counter < 3; counter += 1) {
+        print_int(counter);
+        print_newline();
+    }
+}
