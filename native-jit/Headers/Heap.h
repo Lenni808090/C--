@@ -43,6 +43,8 @@ typedef struct {
 } Heap;
 
 void InitHeap(struct Vm* vm);
+// The returned header's size is the actual block extent, including any tiny
+// unsplittable remainder. Object initialization must preserve it.
 ObjHeader* AllocHeapObject(struct Vm* vm, u32 size);
 void FreeHeap(struct Vm* vm);
 u32 AlignSize(u32 size);

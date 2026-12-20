@@ -26,7 +26,8 @@ void InitHeap(Vm* vm) {
 }
 
 ObjHeader* AllocHeapObject(Vm* vm, u32 size) {
-    u32 aligned = AlignSize(size);
+    // Every allocation must also be large enough to become a free-list node.
+    u32 aligned = AlignSize(size < sizeof(FreeBlock) ? (u32)sizeof(FreeBlock) : size);
     ObjHeader* point;
 
     point = TryBumpAlloc(vm, aligned);
@@ -53,11 +54,12 @@ ObjHeader* TryBumpAlloc(Vm* vm, u32 alignedSize) {
     Heap* heap = &vm->heap;
     ObjHeader* point = (ObjHeader*)heap->current;
 
-    if (heap->current + alignedSize > heap->end) {
+    if (alignedSize > (size_t)(heap->end - heap->current)) {
        return NULL;
     }
 
     heap->current += alignedSize;
+    point->size = alignedSize;
 
     return point;
 }
@@ -73,11 +75,24 @@ ObjHeader* TryFeeListAlloc(Vm* vm, u32 size) {
 
     while (true) {
         if (currBlock->base.size >= size) {
-            // if i am on the first block and it fits reset the first one and dont get null pointered bang
+            FreeBlock* replacement = currBlock->next;
+            u32 remainderSize = currBlock->base.size - size;
+            if (remainderSize >= AlignSize((u32)sizeof(FreeBlock))) {
+                replacement = (FreeBlock*)((u8*)currBlock + size);
+                replacement->base = (ObjHeader){
+                    .size = remainderSize,
+                    .kind = BlockFree,
+                    .mark = false,
+                };
+                replacement->next = currBlock->next;
+                currBlock->base.size = size;
+            }
+            // A smaller remainder stays part of the allocated block. Its full
+            // size must survive object initialization so the GC can walk it.
             if (prev == NULL) {
-                heap->freeList = currBlock->next;
+                heap->freeList = replacement;
             }else {
-                prev->next = currBlock->next;
+                prev->next = replacement;
             }
             return (ObjHeader*)currBlock;
         }

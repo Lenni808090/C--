@@ -14,6 +14,8 @@ add_executable(cmm_runtime
         value.c
         VM.c
         JitMemory.c
+        X64Emitter.c
+        Headers/X64Emitter.h
 )
 
 
@@ -28,6 +30,21 @@ if (MSVC)
     target_compile_options(cmm_runtime PRIVATE /W4)
 else ()
     target_compile_options(cmm_runtime PRIVATE -Wall -Wextra -Wpedantic)
+endif ()
+
+include(CTest)
+if (BUILD_TESTING)
+    add_executable(x64_emitter_test tests/x64_emitter_test.c JitMemory.c X64Emitter.c)
+    target_compile_features(x64_emitter_test PRIVATE c_std_11)
+    target_include_directories(x64_emitter_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Headers)
+    if (MSVC)
+        target_compile_options(x64_emitter_test PRIVATE /W4)
+    else ()
+        target_compile_options(x64_emitter_test PRIVATE -Wall -Wextra -Wpedantic)
+    endif ()
+
+    add_test(NAME x64_mov_ret COMMAND x64_emitter_test)
+    set_tests_properties(x64_mov_ret PROPERTIES TIMEOUT 5)
 endif ()
 
 if (CMM_ENABLE_SANITIZERS)

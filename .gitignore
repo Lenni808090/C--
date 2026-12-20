@@ -8,6 +8,10 @@
 !/native-jit/**
 !/.gitignore
 !/README.md
+!/LANGUAGE.md
+!/examples/
+/examples/*
+!/examples/*.cminus
 !/ROADMAP.md
 !/C--.sln
 !/C--.csproj

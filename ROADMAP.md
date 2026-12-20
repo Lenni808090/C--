@@ -273,4 +273,6 @@ These can be interleaved with runtime work, but each affects compiler, bytecode,
 
 ## Next Step
 
-Start with **Phase 4.2: assembler / code emitter**. Create the x64 emitter files and move the working `mov rax, 42; ret` test away from manual byte arrays and into named emitter functions. Do not connect this to bytecode yet.
+Continue **Phase 4.2**. `EmitMoveRegImm64` and `EmitReturn` are implemented and
+tested in `native-jit/tests/x64_emitter_test.c`. Next, add register-to-register
+moves and addition, then execute a generated function that adds two values.

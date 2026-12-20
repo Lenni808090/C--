@@ -1,0 +1,14 @@
+meth Main() -> int {
+    values: int[] = new int[4];
+    values[0] = 2;
+    values[1] = 4;
+    values[2] = 6;
+    values[3] = 8;
+    mut total: int = 0;
+    for (mut i: int = 0; i < 4; i += 1) {
+        total += values[i];
+    }
+    print_int(total);
+    print_newline();
+    return total;
+}

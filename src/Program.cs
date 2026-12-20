@@ -10,30 +10,14 @@ using CMinus.Serialization;
 namespace CMinus;
 
 class Program {
-    static void Main() {
-        string code = @"
+    static void Main(string[] args) {
+        string code = args.Length > 0 ? File.ReadAllText(args[0]) : @"
     meth Main(){
-        alive: int[] = new int[5];
-        alive[0] = 42;
-        alive[1] = 99;
-        alive[2] = 7;
-        alive[3] = 13;
-        alive[4] = 256;
+        print_int(Add(1,3));
+    }
 
-        for (mut i: int = 0; i < 10000; i += 1) {
-            garbage: int[] = new int[100];
-        }
-
-        print_int(alive[0]);
-        print_newline();
-        print_int(alive[1]);
-        print_newline();
-        print_int(alive[2]);
-        print_newline();
-        print_int(alive[3]);
-        print_newline();
-        print_int(alive[4]);
-        print_newline();
+    meth Add(i: int, lol: int) -> int{
+        return i + lol;
     }
 
 ";

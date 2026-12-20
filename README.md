@@ -16,19 +16,23 @@ Build the compiler:
 dotnet build
 ```
 
-Generate `output.cmm`:
+Generate `output.cmm` from the built-in example:
 
 ```powershell
 dotnet run --no-build
 ```
 
-Build the native runtime:
+To compile a source file instead, use `dotnet run --no-build -- ./src/tests/gc-free-list-reuse.cminus`.
+The compiler writes `output.cmm` in the current directory.
+
+Build the native runtime from the repository root and return there:
 
 ```powershell
-cd native-jit
+Push-Location native-jit
 $env:PATH='C:\msys64\clang64\bin;C:\msys64\usr\bin;' + $env:PATH
 cmake --preset clang64-debug
 cmake --build --preset clang64-debug
+Pop-Location
 ```
 
 Run the generated program:
@@ -36,6 +40,18 @@ Run the generated program:
 ```powershell
 .\native-jit\cmake-build-clang64-debug\cmm_runtime.exe output.cmm
 ```
+
+The built-in example prints `4` and returns `0`. The GC regression program returns `43`.
+
+Run the x64 emitter test from the repository root:
+
+```powershell
+ctest --test-dir native-jit/cmake-build-clang64-debug -V --no-tests=error
+```
+
+The test checks the instruction bytes for all 16 general-purpose registers and
+executes generated functions that return 64-bit constants, including `42`.
+The runtime still interprets C-- bytecode.
 
 Build with AddressSanitizer and UndefinedBehaviorSanitizer:
 
@@ -46,3 +62,7 @@ cmake --preset clang64-asan
 cmake --build --preset clang64-asan
 .\cmake-build-clang64-asan\cmm_runtime.exe ..\output.cmm
 ```
+
+## Learn the language
+
+See [LANGUAGE.md](LANGUAGE.md) for the syntax reference, tutorials, architecture and runnable examples.

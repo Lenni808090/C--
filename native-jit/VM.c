@@ -29,7 +29,7 @@ static ObjHeader CreateObjHeader(u32 typeId, u32 size) {
     return header;
 }
 
-CallFrame CreateFrame(Function* function,const u16 returnReg, const bool hasReturnReg) {
+CallFrame CreateFrame(Function* function, const u16 returnReg, const bool hasReturnReg) {
     CallFrame callFrame;
     callFrame.function = function;
     callFrame.instructionPointer = 0;
@@ -65,6 +65,7 @@ RuntimeTypeDesc* GetTypeDesc(Vm* vm, u32 id) {
     RuntimeTypeDesc* type = &vm->program->typeTable[id];
     return type;
 }
+
 Value DefaultValueForType(RuntimeTypeDesc* type) {
     switch (type->kind) {
         case TYPE_INT: {
@@ -120,16 +121,13 @@ ArrayObject* AllocateArrayObject(Vm* vm, i32 length, u32 typeId) {
     }
 
     u32 size = AlignSize((u32)(offsetof(ArrayObject, elements) + (sizeof(Value) * (u32)length)));
-    ObjHeader objHeader = CreateObjHeader(typeId, size);
-
     ArrayObject* arrayObject = (ArrayObject*)AllocHeapObject(vm, size);
     if (arrayObject == NULL) {
-        fprintf(stderr, "failed to alloc arraay");
+        fprintf(stderr, "failed to alloc array");
         exit(1);
-
     }
 
-    arrayObject->header = objHeader;
+    arrayObject->header = CreateObjHeader(typeId, arrayObject->header.size);
     arrayObject->length = (u32)length;
 
     RuntimeTypeDesc* elementType = GetTypeDesc(vm, arrayType->elementTypeId);
@@ -138,6 +136,7 @@ ArrayObject* AllocateArrayObject(Vm* vm, i32 length, u32 typeId) {
 
     return arrayObject;
 }
+
 void VmInit(Vm* vm, Program* program) {
     vm->program = program;
     vm->running = 1;

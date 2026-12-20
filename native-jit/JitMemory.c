@@ -42,7 +42,7 @@ u32 GetJitMemOffset(JitMemBuffer* jit_mem_buffer) {
 }
 
 void EmitByte(JitMemBuffer* jit_mem_buffer, u8 byte) {
-    if (jit_mem_buffer->current + sizeof(u8) > jit_mem_buffer->end) {
+    if (jit_mem_buffer->current >= jit_mem_buffer->end) {
         fprintf(stderr, "jit memory buffer overflown\n");
         exit(1);
     }

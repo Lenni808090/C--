@@ -1,0 +1,12 @@
+meth Add(a: int, b: int) -> int {
+    return a + b;
+}
+
+meth Main() {
+    print_int(Add(19, 23));
+    print_newline();
+    print_bool(true);
+    print_newline();
+    print_char('A');
+    print_newline();
+}

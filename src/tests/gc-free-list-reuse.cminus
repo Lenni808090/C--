@@ -1,0 +1,15 @@
+meth Main() -> int {
+    prefix: int[] = new int[1];
+    prefix[0] = 7;
+
+    large: int[] = new int[60000];
+    large[0] = 1;
+
+    small: int[] = new int[6000];
+    small[0] = 42;
+
+    next: int[] = new int[50000];
+    next[0] = 1;
+
+    return small[0] + next[0];
+}
